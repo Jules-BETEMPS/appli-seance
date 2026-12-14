@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muscu</title>
+<meta name="theme-color" content="#0F1115">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Muscu">
+<style>
+:root{--bg:#0F1115;--card:#181B22;--c2:#232833;--line:#2a2f3a;--tx:#EDEFF3;--mut:#8b93a3;--ac:#4C8DFF;--ok:#35D49A;--warn:#FFB547;--bad:#FF5C6C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+#app{max-width:640px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}h2{margin:0 0 12px;font-size:20px}h3{margin:0;font-size:17px}p{margin:2px 0 0}
+small,.mut{color:var(--mut)}
+.hd{display:flex;align-items:center;gap:12px;margin:6px 0 18px}.grow{flex:1;min-width:0}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.row2{display:flex;align-items:center;gap:12px}.mv{display:flex;gap:6px}.mv .ib{width:38px;height:38px;font-size:13px}
+.btn{border:0;border-radius:16px;padding:15px 18px;font-weight:700;cursor:pointer;background:var(--c2);transition:transform .12s,filter .12s}
+.btn:active,.ck:active,.opt:active,.ib:active{transform:scale(.96)}
+.pri{background:var(--ac);color:#fff}.go{background:var(--ok);color:#06231a}.ghost{background:transparent;border:1px dashed var(--line);color:var(--mut)}.dng{color:var(--bad)}
+.wide{display:block;width:100%;margin-top:10px}
+.setup{margin-top:10px;padding:10px 12px;border-radius:12px;background:#1c2230;border-left:4px solid var(--warn);font-weight:600;white-space:pre-wrap}
+.lst{margin-top:8px;color:var(--ok);font-size:14px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:rgba(15,17,21,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px;cursor:pointer}
+nav button.on{color:var(--ac)}
+#sh{position:fixed;inset:0;z-index:20;pointer-events:none}
+#sh .bk{position:absolute;inset:0;background:#0009;opacity:0;transition:opacity .25s}
+#sh .pn{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.9,.3,1);max-height:88dvh;overflow:auto}
+#sh.open{pointer-events:auto}#sh.open .bk{opacity:1}#sh.open .pn{transform:none}
+.gr{display:block;width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:14px}
+input[type=text],input[type=number],input:not([type]),textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px;outline:0}
+input:focus,textarea:focus{border-color:var(--ac)}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--c2);border:0;border-radius:14px;padding:15px;margin-bottom:8px;font-weight:600;cursor:pointer}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px}.seg button{flex:1;border:0;background:none;border-radius:11px;padding:11px;font-weight:700;color:var(--mut)}.seg .on{background:var(--ac);color:#fff}
+#wo{position:fixed;inset:0;z-index:10;background:var(--bg);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;visibility:hidden}
+#wo.open{transform:none;visibility:visible}
+.wt{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+.tm{font-size:22px;color:var(--ac)}
+.wb{flex:1;overflow:auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto}
+.st{display:grid;grid-template-columns:26px 1fr 28px 1fr 56px;gap:8px;align-items:center;margin-top:10px}
+.st b{color:var(--mut);text-align:center}.st u{text-decoration:none;color:var(--mut);font-size:13px}
+.st input{text-align:center;font-size:20px;font-weight:700;padding:12px 4px}
+.ck{height:52px;border-radius:16px;border:2px solid var(--line);background:none;font-size:24px;color:var(--mut);cursor:pointer;transition:all .15s}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#06231a}
+.mem{display:flex;gap:10px;align-items:center;margin:16px 4px;color:var(--mut)}.mem input{width:22px;height:22px}
+#ts{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;z-index:30;pointer-events:none}
+#ts.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<nav id="nav"></nav><div id="wo"></div><div id="sh"></div><div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),K='muscu.v1',KW='muscu.wo',uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=p=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const TABS=[['home','Séances','M6 7v10M3 10v4M18 7v10M21 10v4M6 12h12'],['splits','Splits','M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'],['hist','Historique','M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5'],['set','Réglages','M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4']];
+const E=(name,sets,reps,weight,setup)=>({id:uid(),name,sets,reps,weight,setup:setup||''});
+const sample=()=>({v:1,unit:'kg',active:'s1',history:[],splits:[{id:'s1',name:'PPL + Upper',sessions:[
+{id:uid(),name:'Push',exercises:[E('Développé couché machine',4,'8-10',60,'Siège cran 4, poignées à hauteur de poitrine'),E('Développé incliné haltères',3,'10',22,'Banc incliné à 30°'),E('Élévations latérales poulie',3,'12-15',7.5,'Poulie basse, bras opposé'),E('Extension triceps poulie',3,'12',25,'Poulie haute, corde')]},
+{id:uid(),name:'Pull',exercises:[E('Tirage vertical',4,'8-10',55,'Siège cran 3, cale-cuisses bas, prise large'),E('Rowing machine',3,'10',50,'Siège cran 4, appui thorax cran 2'),E('Curl incliné haltères',3,'10',12,'Banc incliné à 45°'),E('Face pull',3,'15',20,'Poulie à hauteur du front')]},
+{id:uid(),name:'Legs',exercises:[E('Presse à cuisses',4,'10',120,'Dossier cran 3, pieds milieu-haut, écartement épaules'),E('Leg curl assis',3,'12',40,'Dossier cran 2, cale-cuisses bas'),E('Leg extension',3,'12',45,'Dossier cran 3, rouleau sur le bas du tibia'),E('Mollets debout',4,'12',60,'Épaulières cran 5')]},
+{id:uid(),name:'Upper',exercises:[E('Développé militaire machine',3,'10',40,'Siège cran 5, poignées neutres'),E('Pec deck',3,'12',45,'Siège cran 4, bras écartés large'),E('Tirage horizontal',3,'10',50,'Siège cran 3, prise neutre'),E('Curl barre EZ',3,'10',25,'')]}]}]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.splits)S=sample();
+let WO=null;try{WO=JSON.parse(localStorage.getItem(KW))}catch(e){}
+let V={tab:'home',split:null,sess:null},cb=null,tk=0,pwa='Vérification…',inst=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Stockage plein ou bloqué')}};
+const saveWO=()=>{try{WO?localStorage.setItem(KW,JSON.stringify(WO)):localStorage.removeItem(KW)}catch(e){}};
+const W=kg=>S.unit==='kg'?+(+kg).toFixed(1):Math.round(kg*2.20462*10)/10,fromW=v=>S.unit==='kg'?+v:+v/2.20462;
+const SP=()=>S.splits.find(x=>x.id===(V.split||S.active))||S.splits[0];
+const fd=iso=>new Date(iso).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const empty=(t,d)=>`<div class="empty"><h3>${t}</h3><p>${d}</p></div>`;
+const mv=(a,id,d)=>{const i=a.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function sheet(title,body,ok,label='Enregistrer'){$('#sh').innerHTML=`<div class="bk" data-a="close"></div><form class="pn" id="f"><i class="gr"></i><h2>${title}</h2>${body}${ok?`<button class="btn pri wide">${label}</button>`:''}</form>`;requestAnimationFrame(()=>$('#sh').classList.add('open'));cb=ok;const f=$('#f');f.onsubmit=e=>{e.preventDefault();cb&&cb(new FormData(f))};const i=f.querySelector('input[type=text]');if(i&&ok)setTimeout(()=>{i.focus();i.select()},300)}
+const close=()=>$('#sh').classList.remove('open');
+const ask=(msg,label,fn)=>sheet(msg,'',()=>{fn();close();R()},label);
+const askName=(t,v,fn)=>sheet(t,`<input type="text" name="n" value="${esc(v)}" maxlength="60" required>`,d=>{const n=(d.get('n')||'').trim();if(!n)return;fn(n);save();close();R()});
+function lastOf(name){for(const h of S.history){const e=h.ex.find(x=>x.name.toLowerCase()===name.toLowerCase());if(e)return `${fd(h.date)} — ${e.sets.map(s=>W(s.w)+'×'+s.r).join(' · ')} ${S.unit}`}return''}
+function lastDate(sess){const h=S.history.find(x=>x.sid===sess.id);return h?fd(h.date):'jamais faite'}
+/* ---------- Écrans ---------- */
+function sessionsView(back){const s=SP();if(!s)return empty('Aucun split','Crée ton premier split dans l’onglet Splits.');
+return `<div class="hd">${back?'<button class="ib" data-a="back">‹</button>':''}<div class="grow"><small>${s.id===S.active?'Split actif':'Split'}</small><h1>${esc(s.name)}</h1></div><button class="ib" data-a="smenu" data-id="${s.id}">⋯</button></div>`+
+(WO?`<button class="btn go wide" style="margin:0 0 14px" data-a="wres">Reprendre la séance ${esc(WO.name)} en cours</button>`:'')+(s.sessions.length?s.sessions.map(x=>`<div class="card"><div class="row2"><div class="grow" data-a="open" data-id="${x.id}"><h3>${esc(x.name)}</h3><p class="mut">${x.exercises.length} exercice${x.exercises.length>1?'s':''} · ${lastDate(x)}</p></div><div class="mv"><button class="ib" data-a="sup" data-id="${x.id}">▲</button><button class="ib" data-a="sdn" data-id="${x.id}">▼</button></div></div>${x.exercises.length?`<button class="btn go wide" data-a="start" data-id="${x.id}">Lancer</button>`:''}</div>`).join(''):empty('Aucune séance','Ajoute Push, Pull, Jambes…'))+
+`<button class="btn ghost wide" data-a="sadd">+ Séance</button>`}
+function editor(){const s=SP(),x=s.sessions.find(q=>q.id===V.sess);if(!x){V.sess=null;return sessionsView(!!V.split)}
+return `<div class="hd"><button class="ib" data-a="back">‹</button><div class="grow"><small>${esc(s.name)}</small><h1>${esc(x.name)}</h1></div><button class="ib" data-a="xmenu">⋯</button></div>`+
+(x.exercises.length?x.exercises.map(e=>`<div class="card"><div class="row2"><div class="grow" data-a="exedit" data-id="${e.id}"><h3>${esc(e.name)}</h3><p class="mut">${e.sets} × ${esc(e.reps)} · ${W(e.weight)} ${S.unit}</p></div><div class="mv"><button class="ib" data-a="eup" data-id="${e.id}">▲</button><button class="ib" data-a="edn" data-id="${e.id}">▼</button></div></div>${e.setup?`<div class="setup">${esc(e.setup)}</div>`:''}</div>`).join(''):empty('Séance vide','Ajoute ton premier exercice.'))+
+`<button class="btn ghost wide" data-a="exadd">+ Exercice</button>`+(x.exercises.length?`<button class="btn go wide" data-a="start" data-id="${x.id}">Lancer la séance</button>`:'')}
+function splitsView(){return `<div class="hd"><div class="grow"><h1>Splits</h1></div></div>`+(S.splits.length?S.splits.map(s=>`<div class="card"><div class="row2"><div class="grow" data-a="osplit" data-id="${s.id}"><h3>${esc(s.name)}${s.id===S.active?'<span class="tag">Actif</span>':''}</h3><p class="mut">${s.sessions.length} séance${s.sessions.length>1?'s':''} · ${s.sessions.map(x=>esc(x.name)).join(', ')||'vide'}</p></div><button class="ib" data-a="smenu" data-id="${s.id}">⋯</button></div></div>`).join(''):empty('Aucun split','Crée ton premier programme.'))+`<button class="btn pri wide" data-a="spadd">+ Nouveau split</button>`}
+function histView(){return `<div class="hd"><div class="grow"><h1>Historique</h1></div></div>`+(S.history.length?S.history.map(h=>{const n=h.ex.reduce((a,e)=>a+e.sets.length,0),v=h.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+s.w*(parseInt(s.r)||0),0),0);return `<div class="card" data-a="hdet" data-id="${h.id}"><div class="row2"><div class="grow"><h3>${esc(h.name)}</h3><p class="mut">${esc(h.split)} · ${fd(h.date)}</p></div><div style="text-align:right"><b>${Math.round(W(v))} ${S.unit}</b><p class="mut">${n} séries · ${Math.round(h.dur/60)} min</p></div></div></div>`}).join(''):empty('Pas encore de séance','Lance une séance pour la retrouver ici.'))}
+function setView(){return `<div class="hd"><div class="grow"><h1>Réglages</h1></div></div><div class="card"><h3>Unité de poids</h3><div class="seg" style="margin-top:10px"><button type="button" data-a="unit" data-u="kg" class="${S.unit==='kg'?'on':''}">kg</button><button type="button" data-a="unit" data-u="lbs" class="${S.unit==='lbs'?'on':''}">lbs</button></div></div>
+<div class="card"><h3>Données</h3><p class="mut">Tout est stocké sur cet appareil. Exporte régulièrement une sauvegarde.</p><button class="btn wide" data-a="exp">Exporter en JSON</button><button class="btn wide" data-a="imp">Importer un JSON</button><input type="file" id="fi" accept="application/json,.json" hidden><button class="btn wide" data-a="demo">Recharger l’exemple</button><button class="btn wide dng" data-a="wipe">Tout vider</button></div>
+<div class="card"><h3>Application</h3><p class="mut">${esc(pwa)}</p>${inst?'<button class="btn pri wide" data-a="inst">Installer l’app</button>':''}</div>`}
+function R(){let h;if(V.sess)h=editor();else if(V.split||V.tab==='home')h=sessionsView(!!V.split);else h={splits:splitsView,hist:histView,set:setView}[V.tab]();$('#app').innerHTML=h;
+$('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${V.tab===t[0]?'on':''}">${svg(t[2])}${t[1]}</button>`).join('')}
+/* ---------- Formulaires ---------- */
+function exSheet(id){const x=SP().sessions.find(q=>q.id===V.sess),e=id?x.exercises.find(q=>q.id===id):null;
+sheet(e?'Modifier l’exercice':'Nouvel exercice',`<label class="f">Nom</label><input type="text" name="n" value="${esc(e?.name)}" required><div class="g3"><div><label class="f">Séries</label><input type="number" name="s" min="1" max="20" inputmode="numeric" value="${e?.sets||3}"></div><div><label class="f">Reps</label><input type="text" name="r" value="${esc(e?.reps||'10')}"></div><div><label class="f">Poids (${S.unit})</label><input type="text" name="w" inputmode="decimal" value="${e?W(e.weight):0}"></div></div><label class="f">Réglages machine</label><textarea name="m" rows="3" placeholder="Siège cran 4, dossier cran 2, cale-cuisses bas…">${esc(e?.setup)}</textarea>${e?'<button type="button" class="opt dng" style="margin-top:10px" data-a="exdel" data-id="'+e.id+'">Supprimer cet exercice</button>':''}`,d=>{
+const o={name:d.get('n').trim(),sets:Math.max(1,parseInt(d.get('s'))||3),reps:d.get('r').trim()||'10',weight:fromW(String(d.get('w')).replace(',','.'))||0,setup:d.get('m').trim()};if(!o.name)return;
+e?Object.assign(e,o):x.exercises.push({id:uid(),...o});save();close();R()})}
+/* ---------- Mode séance ---------- */
+function startWO(sid){const x=SP().sessions.find(q=>q.id===sid);WO={sid,sp:SP().name,name:x.name,t0:Date.now(),mem:true,ex:x.exercises.map(e=>({id:e.id,name:e.name,setup:e.setup,tgt:e.reps,sets:Array.from({length:e.sets},()=>({w:e.weight,r:'',d:0}))}))};saveWO();renderWO()}
+function tick(){const t=$('#tm');if(!t||!WO)return;const s=Math.floor((Date.now()-WO.t0)/1000);t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function prog(){const a=WO.ex.flatMap(e=>e.sets),p=$('#pg');if(p)p.textContent=`${a.filter(s=>s.d).length}/${a.length} séries validées`}
+function renderWO(){const o=$('#wo');clearInterval(tk);if(!WO){o.classList.remove('open');setTimeout(()=>{if(!WO)o.innerHTML=''},400);return}
+o.innerHTML=`<div class="wt"><button class="ib" data-a="wq">✕</button><div class="grow"><b>${esc(WO.name)}</b><br><small id="pg"></small></div><b id="tm" class="tm"></b></div><div class="wb">`+WO.ex.map((e,i)=>{const l=lastOf(e.name);return `<section class="card"><h3>${esc(e.name)}</h3>${e.setup?`<div class="setup">${esc(e.setup)}</div>`:''}${l?`<div class="lst">Dernière fois · ${l}</div>`:''}`+e.sets.map((s,j)=>`<div class="st"><b>${j+1}</b><input inputmode="decimal" data-k="w" data-i="${i}" data-j="${j}" value="${W(s.w)}"><u>${S.unit}</u><input inputmode="numeric" data-k="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" placeholder="${esc(e.tgt)}"><button type="button" class="ck${s.d?' on':''}" data-a="tog" data-i="${i}" data-j="${j}">✓</button></div>`).join('')+`<button class="btn ghost wide" data-a="wadd" data-i="${i}">+ Série</button></section>`}).join('')+`<label class="mem"><input type="checkbox" id="mem" ${WO.mem?'checked':''}>Mémoriser mes charges dans la séance</label><button class="btn go wide" data-a="wend">Terminer la séance</button></div>`;
+requestAnimationFrame(()=>o.classList.add('open'));tick();prog();tk=setInterval(tick,1000)}
+function endWO(){WO.mem=$('#mem').checked;const ex=WO.ex.map(e=>({name:e.name,setup:e.setup,sets:e.sets.filter(s=>s.d).map(s=>({w:s.w,r:s.r}))})).filter(e=>e.sets.length);if(!ex.length)return toast('Valide au moins une série');
+S.history.unshift({id:uid(),sid:WO.sid,date:new Date().toISOString(),split:WO.sp,name:WO.name,dur:Math.round((Date.now()-WO.t0)/1000),ex});
+if(WO.mem){const t=S.splits.flatMap(s=>s.sessions).find(x=>x.id===WO.sid);WO.ex.forEach(e=>{const d=e.sets.filter(s=>s.d),r=t?.exercises.find(q=>q.id===e.id);if(d.length&&r)r.weight=d[d.length-1].w})}
+save();WO=null;saveWO();renderWO();R();toast('Séance enregistrée ✓')}
+/* ---------- Actions ---------- */
+function act(a,d,el){const s=SP();switch(a){
+case 'close':close();break;
+case 'tab':V={tab:d.t,split:null,sess:null};R();scrollTo(0,0);break;
+case 'back':V.sess?V.sess=null:V.split=null;R();break;
+case 'osplit':V.split=d.id;R();break;
+case 'open':V.sess=d.id;R();break;
+case 'start':startWO(d.id);break;
+case 'sup':case 'sdn':mv(s.sessions,d.id,a==='sup'?-1:1);save();R();break;
+case 'eup':case 'edn':mv(s.sessions.find(q=>q.id===V.sess).exercises,d.id,a==='eup'?-1:1);save();R();break;
+case 'sadd':askName('Nouvelle séance','',n=>s.sessions.push({id:uid(),name:n,exercises:[]}));break;
+case 'spadd':askName('Nouveau split','',n=>{const x={id:uid(),name:n,sessions:[]};S.splits.push(x);if(S.splits.length===1)S.active=x.id});break;
+case 'exadd':exSheet();break;
+case 'exedit':exSheet(d.id);break;
+case 'exdel':ask('Supprimer cet exercice ?','Supprimer',()=>{const x=s.sessions.find(q=>q.id===V.sess);x.exercises=x.exercises.filter(q=>q.id!==d.id);save()});break;
+case 'xmenu':sheet('Séance',`<button type="button" class="opt" data-a="xren">Renommer</button><button type="button" class="opt" data-a="xdup">Dupliquer</button><button type="button" class="opt dng" data-a="xdel">Supprimer</button>`);break;
+case 'xren':{const x=s.sessions.find(q=>q.id===V.sess);askName('Renommer la séance',x.name,n=>x.name=n);break}
+case 'xdup':{const x=s.sessions.find(q=>q.id===V.sess),c=JSON.parse(JSON.stringify(x));c.id=uid();c.name+=' (copie)';c.exercises.forEach(e=>e.id=uid());s.sessions.splice(s.sessions.indexOf(x)+1,0,c);save();close();V.sess=null;R();toast('Séance dupliquée');break}
+case 'xdel':ask('Supprimer cette séance ?','Supprimer',()=>{s.sessions=s.sessions.filter(q=>q.id!==V.sess);V.sess=null;save()});break;
+case 'smenu':{const x=S.splits.find(q=>q.id===d.id);sheet(esc(x.name),`${x.id!==S.active?`<button type="button" class="opt" data-a="sact" data-id="${x.id}">Activer ce split</button>`:''}<button type="button" class="opt" data-a="sren" data-id="${x.id}">Renommer</button><button type="button" class="opt" data-a="sdup" data-id="${x.id}">Dupliquer</button><button type="button" class="opt dng" data-a="sdel" data-id="${x.id}">Supprimer</button>`);break}
+case 'sact':S.active=d.id;save();close();R();toast('Split activé');break;
+case 'sren':{const x=S.splits.find(q=>q.id===d.id);askName('Renommer le split',x.name,n=>x.name=n);break}
+case 'sdup':{const x=S.splits.find(q=>q.id===d.id),c=JSON.parse(JSON.stringify(x));c.id=uid();c.name+=' (copie)';c.sessions.forEach(t=>{t.id=uid();t.exercises.forEach(e=>e.id=uid())});S.splits.splice(S.splits.indexOf(x)+1,0,c);save();close();R();toast('Split dupliqué');break}
+case 'sdel':ask('Supprimer ce split et ses séances ?','Supprimer',()=>{S.splits=S.splits.filter(q=>q.id!==d.id);if(S.active===d.id)S.active=S.splits[0]?.id||null;V.split=null;save()});break;
+case 'unit':S.unit=d.u;save();R();break;
+case 'hdet':{const h=S.history.find(q=>q.id===d.id);sheet(esc(h.name),`<p class="mut">${esc(h.split)} · ${fd(h.date)} · ${Math.round(h.dur/60)} min</p>`+h.ex.map(e=>`<p style="margin-top:12px"><b>${esc(e.name)}</b></p>${e.setup?`<small>${esc(e.setup)}</small><br>`:''}<span class="mut">${e.sets.map(x=>W(x.w)+' '+S.unit+' × '+x.r).join('  ·  ')}</span>`).join('')+`<button type="button" class="opt dng" style="margin-top:16px" data-a="hdel" data-id="${h.id}">Supprimer cette séance</button>`);break}
+case 'hdel':S.history=S.history.filter(q=>q.id!==d.id);save();close();R();break;
+case 'exp':{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='muscu-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
+case 'imp':$('#fi').click();break;
+case 'demo':ask('Remplacer toutes tes données par l’exemple ?','Remplacer',()=>{S=sample();save()});break;
+case 'wipe':ask('Supprimer tous les splits et l’historique ?','Tout vider',()=>{S={v:1,unit:S.unit,active:null,splits:[],history:[]};save()});break;
+case 'inst':inst.prompt();inst=null;R();break;
+case 'tog':{const e=WO.ex[d.i],x=e.sets[d.j];x.d=x.d?0:1;if(x.d&&x.r===''){x.r=String(parseInt(e.tgt)||'');document.querySelector(`input[data-k=r][data-i="${d.i}"][data-j="${d.j}"]`).value=x.r}el.classList.toggle('on',!!x.d);navigator.vibrate&&navigator.vibrate(15);prog();saveWO();break}
+case 'wadd':{const e=WO.ex[d.i],l=e.sets[e.sets.length-1];e.sets.push({w:l?l.w:0,r:'',d:0});saveWO();const y=$('.wb').scrollTop;renderWO();$('.wb').scrollTop=y;break}
+case 'wend':endWO();break;
+case 'wq':sheet('Quitter la séance ?','',null);$('#f').insertAdjacentHTML('beforeend',`<button type="button" class="opt" data-a="close">Continuer</button><button type="button" class="opt" data-a="wpause">Mettre de côté (reprise plus tard)</button><button type="button" class="opt dng" data-a="wquit">Abandonner sans enregistrer</button>`);break;
+case 'wres':renderWO();break;
+case 'wpause':close();$('#wo').classList.remove('open');V.paused=1;R();break;
+case 'wquit':WO=null;saveWO();close();renderWO();R();break}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a,t.dataset,t)});
+document.addEventListener('input',e=>{const t=e.target;if(!WO||!t.dataset||!t.dataset.k)return;const s=WO.ex[t.dataset.i].sets[t.dataset.j];if(t.dataset.k==='w')s.w=fromW(t.value.replace(',','.'))||0;else s.r=t.value;saveWO()});
+document.addEventListener('change',e=>{if(e.target.id==='fi'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.splits))throw 0;o.history=o.history||[];o.unit=o.unit==='lbs'?'lbs':'kg';S=o;save();R();toast('Import réussi ✓')}catch(x){toast('Fichier invalide')}};r.readAsText(f)}});
+if(!S.active||!S.splits.some(x=>x.id===S.active))S.active=S.splits[0]?.id||null;
+/* ---------- PWA ---------- */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(V.tab==='set')R()});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(()=>{pwa='Mode hors-ligne actif ✓ (données stockées sur cet appareil)'}).catch(()=>{pwa='Service Worker non enregistré : hors-ligne indisponible'}).finally(()=>{if(V.tab==='set')R()});
+else pwa='Ouverte en local ou hors HTTPS : l’app fonctionne mais sans mode hors-ligne ni installation. Héberge-la en HTTPS (voir les instructions).';
+R();if(WO)renderWO();
+</script></body></html>
